@@ -1,0 +1,32 @@
+﻿localhost {
+    tls internal
+
+    # API first (critical)
+    handle /api/* {
+        reverse_proxy backend:3000 {
+            lb_try_duration 10s
+            lb_try_interval 250ms
+        }
+    }
+
+    # Frontend
+    handle {
+        reverse_proxy frontend:4000
+    }
+}
+
+
+http://localhost {
+    # API
+    handle /api/* {
+        reverse_proxy backend:3000
+    }
+    # Frontend
+    handle {
+        reverse_proxy frontend:4000
+    }
+}
+
+s3.localhost:80 {
+    reverse_proxy minio:9000
+}

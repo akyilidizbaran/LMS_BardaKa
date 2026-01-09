@@ -1,0 +1,112 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+.next/
+out/
+build/
+dist/
+
+# Environment files (SENSITIVE!)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+
+# Secrets and credentials (CRITICAL!)
+secrets/
+*.pem
+*.key
+*.crt
+firebase-admin.json
+google-services.json
+GoogleService-Info.plist
+client_secret_*.json
+
+# Log files
+*.log
+*.log.txt
+*.txt
+!README.txt
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Database data
+infra/core/data/
+*.sql.backup
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Testing
+coverage/
+.nyc_output/
+
+# Mobile builds
+lms-mobile/.expo/
+lms-mobile/ios/
+lms-mobile/android/
+*.apk
+*.aab
+*.ipa
+
+# Desktop builds
+lms-desktop/dist/
+lms-desktop/out/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Uploaded files (local dev)
+backend/uploads/
+backend/omr/fixtures/*.jpeg
+backend/omr/fixtures/*.jpg
+backend/omr/fixtures/*.png
+
+# Debug/verification files
+verify_*.log
+verify_*.txt
+*_debug.log
+*_err.log
+backend_*.log
+build_*.log
+tunnel_*.txt
+grep_out.txt
+results_*.log
+
+# H5P test files
+*.h5p
+
+# SEB config files (generated)
+exam_*.seb
+
+# Backup files
+backups/
+*.bak
+
+# Audit (optional - may contain sensitive data)
+_audit/
+
+# Test artifacts
+test_*.json
+login.json
+create_module.json
+
+# Verification results
+verification_result.json
+
+# Contract files (if sensitive)
+contract_text.txt
+LMS_Yazilim_Sozlesmesi*.pdf

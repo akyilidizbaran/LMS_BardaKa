@@ -1,0 +1,128 @@
+﻿services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+      - backend
+
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: lms
+      POSTGRES_USER: lms
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lms -d lms"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: minio/minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    ports:
+      # DEBUG/DEMO ONLY: Expose MinIO API and Console to host
+      # Using 19000/19001 to avoid port conflicts
+      - "19000:9000"  # S3 API
+      - "19001:9001"  # Web Console
+    env_file:
+      - ./secrets/minio.env
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  createbuckets:
+    image: minio/mc
+    depends_on:
+      minio:
+        condition: service_healthy
+    env_file:
+      - ./secrets/minio.env
+    entrypoint: >
+      /bin/sh -c "
+      until (mc alias set myminio http://minio:9000 $${MINIO_ROOT_USER} $${MINIO_ROOT_PASSWORD}); do echo '...waiting...' && sleep 1; done;
+      mc mb --ignore-existing myminio/lms-files;
+      # Bucket is private by default (correct for presigned URLs)
+      echo 'Bucket lms-files ensured (Private).';
+      exit 0;
+      "
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://lms:${POSTGRES_PASSWORD}@postgres:5432/lms
+      FRONTEND_BASE_URL: http://${DOMAIN_NAME:-localhost}
+      BACKEND_BASE_URL: http://${DOMAIN_NAME:-localhost}
+      JITSI_BASE_URL: https://${JITSI_DOMAIN:-meet.jit.si}
+      PORT: 3000
+      NODE_ENV: production
+      DEV_LOGIN_ENABLED: "true"
+      DEV_LOGIN_EMAIL: "proxy_test@example.com"
+      EXAM_START_TTL_SECONDS: "300"
+      SEB_AUTOLOGIN_EMAIL: "seb_candidate@example.com"
+      SEB_CONFIG_PATH: "/app/secrets/lms_exam.seb"
+      # MinIO Internal (Docker Network)
+      MINIO_INTERNAL_ENDPOINT: http://minio:9000
+      MINIO_BUCKET: lms-files
+      # MinIO Public (Access via Caddy Proxy on s3 subdomain)
+      MINIO_PUBLIC_ENDPOINT: http://s3.localhost
+    env_file:
+      - ./secrets/app.env
+      - ./secrets/oauth.env
+      - ./secrets/integrations.env
+      - ./secrets/minio.env 
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      createbuckets:
+        condition: service_completed_successfully
+    volumes:
+      - ./secrets/oauth.env:/app/secrets/oauth.env:ro
+      - ./secrets/oauth.env:/app/secrets/oauth.env:ro
+      - ./secrets/app.env:/app/secrets/app.env:ro
+      - ./secrets/integrations.env:/app/secrets/integrations.env:ro
+      - ./secrets/minio.env:/app/secrets/minio.env:ro
+      - ./backend/assets:/app/assets
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: https://${DOMAIN_NAME:-localhost}/api
+      NEXT_PUBLIC_DEV_LOGIN: "true"
+    depends_on:
+      - backend
+
+volumes:
+  pg_data:
+  minio_data:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,33 @@
+services:
+  mmdb:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mattermost
+      POSTGRES_USER: mmuser
+      POSTGRES_PASSWORD: ${MM_DB_PASSWORD}
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    networks: [mm]
+
+  mattermost:
+    image: mattermost/mattermost-team-edition:latest
+    restart: unless-stopped
+    depends_on: [mmdb]
+    ports:
+      - "8065:8065"
+    environment:
+      MM_SQLSETTINGS_DRIVERNAME: postgres
+      MM_SQLSETTINGS_DATASOURCE: postgres://mmuser:${MM_DB_PASSWORD}@mmdb:5432/mattermost?sslmode=disable&connect_timeout=10
+      MM_SERVICESETTINGS_SITEURL: http://localhost:8065
+    volumes:
+      - ./data/mattermost:/mattermost/data
+      - ./config:/mattermost/config
+      - ./logs:/mattermost/logs
+      - ./plugins:/mattermost/plugins
+      - ./client-plugins:/mattermost/client/plugins
+    networks: [mm]
+
+networks:
+  mm:
+    driver: bridge

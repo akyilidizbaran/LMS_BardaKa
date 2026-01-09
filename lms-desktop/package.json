@@ -1,0 +1,71 @@
+{
+  "name": "lms-desktop",
+  "version": "0.1.0",
+  "description": "LMS desktop app (Electron shell)",
+  "author": "Bardaka",
+  "main": "main.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "concurrently -k \"npm --prefix ../frontend run dev\" \"wait-on http://localhost:4000 && electron .\"",
+    "build:renderer": "node scripts/build-renderer.js",
+    "build": "npm run build:renderer && electron-builder",
+    "dist": "npm run build",
+    "dist:mac": "npm run build:renderer && electron-builder --mac",
+    "verify:boost": "node scripts/verify_desktop_boost_pack.js"
+  },
+  "dependencies": {
+    "electron-log": "^5.2.0",
+    "electron-updater": "^6.3.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "electron": "^39.2.7",
+    "electron-builder": "^24.13.3",
+    "wait-on": "^7.0.1"
+  },
+  "build": {
+    "appId": "com.Bardaka.lmsdesktop",
+    "productName": "LMS Desktop",
+    "artifactName": "LMS-Desktop-Setup-${version}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "build/**"
+    ],
+    "extraResources": [
+      {
+        "from": "renderer",
+        "to": "renderer"
+      }
+    ],
+    "asar": true,
+    "publish": null,
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico",
+      "publisherName": "Bardaka",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "mac": {
+      "category": "public.app-category.education",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "build/icon.icns"
+    }
+  }
+}

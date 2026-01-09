@@ -1,0 +1,4 @@
+{
+  "status": 500,
+  "body": "{\"error\":\"Server Error\",\"msg\":\"Cannot read properties of undefined (reading '_zod')\",\"stack\":\"TypeError: Cannot read properties of undefined (reading '_zod')\\n    at inst._zod.parse (/app/node_modules/zod/v4/core/schemas.cjs:1356:46)\\n    at inst._zod.parse (/app/node_modules/zod/v4/core/schemas.cjs:1588:35)\\n    at eval (eval at compile (/app/node_modules/zod/v4/core/doc.cjs:36:16), <anonymous>:77:38)\\n    at /app/node_modules/zod/v4/core/schemas.cjs:896:34\\n    at inst._zod.parse (/app/node_modules/zod/v4/core/schemas.cjs:921:23)\\n    at Object.parse (/app/node_modules/zod/v4/core/parse.cjs:\"}"
+}

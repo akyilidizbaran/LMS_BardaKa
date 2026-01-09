@@ -1,0 +1,69 @@
+{
+    "key": "default_v1",
+    "name": "Varsayılan Şablon",
+    "version": "2.0",
+    "config": {
+        "page": {
+            "w": 1700,
+            "h": 2200
+        },
+        "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+        ],
+        "answer_blocks": [
+            {
+                "name": "col1",
+                "qStart": 1,
+                "qEnd": 52,
+                "roi": [
+                    136,
+                    176,
+                    425,
+                    1760
+                ]
+            },
+            {
+                "name": "col2",
+                "qStart": 53,
+                "qEnd": 104,
+                "roi": [
+                    646,
+                    176,
+                    425,
+                    1760
+                ]
+            },
+            {
+                "name": "col3",
+                "qStart": 105,
+                "qEnd": 156,
+                "roi": [
+                    1156,
+                    176,
+                    425,
+                    1760
+                ]
+            }
+        ],
+        "bubble": {
+            "minW": 18,
+            "maxW": 40,
+            "minH": 18,
+            "maxH": 40,
+            "minAspect": 0.85,
+            "maxAspect": 1.2
+        },
+        "thresholds": {
+            "blankThreshold": 0.20,
+            "multiMargin": 0.10
+        },
+        "markers": {
+            "minArea": 500,
+            "roiPercent": 0.12
+        }
+    }
+}

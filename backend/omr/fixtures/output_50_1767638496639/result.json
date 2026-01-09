@@ -1,0 +1,749 @@
+{
+  "templateKey": "default_v1",
+  "answers": [
+    {
+      "question": 1,
+      "answer": "D",
+      "confidence": 0.512,
+      "fills": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.327,
+        "D": 0.33,
+        "E": 0.048
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 2,
+      "answer": "D",
+      "confidence": 0.504,
+      "fills": {
+        "A": 0.0,
+        "B": 0.006,
+        "C": 0.326,
+        "D": 0.327,
+        "E": 0.046
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 3,
+      "answer": "E",
+      "confidence": 0.74,
+      "fills": {
+        "A": 0.0,
+        "B": 0.154,
+        "C": 0.267,
+        "D": 0.242,
+        "E": 0.327
+      },
+      "flags": []
+    },
+    {
+      "question": 4,
+      "answer": "E",
+      "confidence": 0.728,
+      "fills": {
+        "A": 0.0,
+        "B": 0.154,
+        "C": 0.269,
+        "D": 0.247,
+        "E": 0.326
+      },
+      "flags": []
+    },
+    {
+      "question": 5,
+      "answer": null,
+      "confidence": 0,
+      "fills": {
+        "A": 0.0,
+        "B": 0.229,
+        "C": 0.41,
+        "D": 0.423,
+        "E": 0.338
+      },
+      "flags": [
+        "MULTI_MARK"
+      ]
+    },
+    {
+      "question": 6,
+      "answer": null,
+      "confidence": 0,
+      "fills": {
+        "A": 0.0,
+        "B": 0.237,
+        "C": 0.471,
+        "D": 0.496,
+        "E": 0.331
+      },
+      "flags": [
+        "MULTI_MARK"
+      ]
+    },
+    {
+      "question": 7,
+      "answer": "E",
+      "confidence": 0.716,
+      "fills": {
+        "A": 0.0,
+        "B": 0.206,
+        "C": 0.309,
+        "D": 0.289,
+        "E": 0.363
+      },
+      "flags": []
+    },
+    {
+      "question": 8,
+      "answer": "E",
+      "confidence": 0.74,
+      "fills": {
+        "A": 0.0,
+        "B": 0.216,
+        "C": 0.283,
+        "D": 0.258,
+        "E": 0.343
+      },
+      "flags": []
+    },
+    {
+      "question": 9,
+      "answer": "E",
+      "confidence": 0.772,
+      "fills": {
+        "A": 0.0,
+        "B": 0.201,
+        "C": 0.284,
+        "D": 0.268,
+        "E": 0.352
+      },
+      "flags": []
+    },
+    {
+      "question": 10,
+      "answer": "E",
+      "confidence": 0.772,
+      "fills": {
+        "A": 0.0,
+        "B": 0.206,
+        "C": 0.245,
+        "D": 0.222,
+        "E": 0.313
+      },
+      "flags": []
+    },
+    {
+      "question": 11,
+      "answer": "E",
+      "confidence": 0.76,
+      "fills": {
+        "A": 0.0,
+        "B": 0.225,
+        "C": 0.259,
+        "D": 0.236,
+        "E": 0.324
+      },
+      "flags": []
+    },
+    {
+      "question": 12,
+      "answer": null,
+      "confidence": 0,
+      "fills": {
+        "A": 0.0,
+        "B": 0.237,
+        "C": 0.414,
+        "D": 0.445,
+        "E": 0.302
+      },
+      "flags": [
+        "MULTI_MARK"
+      ]
+    },
+    {
+      "question": 13,
+      "answer": null,
+      "confidence": 0,
+      "fills": {
+        "A": 0.0,
+        "B": 0.237,
+        "C": 0.422,
+        "D": 0.451,
+        "E": 0.312
+      },
+      "flags": [
+        "MULTI_MARK"
+      ]
+    },
+    {
+      "question": 14,
+      "answer": "E",
+      "confidence": 1.0,
+      "fills": {
+        "A": 0.0,
+        "B": 0.185,
+        "C": 0.255,
+        "D": 0.231,
+        "E": 0.383
+      },
+      "flags": []
+    },
+    {
+      "question": 15,
+      "answer": "E",
+      "confidence": 1.0,
+      "fills": {
+        "A": 0.0,
+        "B": 0.181,
+        "C": 0.265,
+        "D": 0.245,
+        "E": 0.394
+      },
+      "flags": []
+    },
+    {
+      "question": 16,
+      "answer": "D",
+      "confidence": 0.588,
+      "fills": {
+        "A": 0.0,
+        "B": 0.258,
+        "C": 0.396,
+        "D": 0.418,
+        "E": 0.298
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 17,
+      "answer": null,
+      "confidence": 0,
+      "fills": {
+        "A": 0.0,
+        "B": 0.258,
+        "C": 0.45,
+        "D": 0.481,
+        "E": 0.311
+      },
+      "flags": [
+        "MULTI_MARK"
+      ]
+    },
+    {
+      "question": 18,
+      "answer": "D",
+      "confidence": 0.556,
+      "fills": {
+        "A": 0.0,
+        "B": 0.22,
+        "C": 0.368,
+        "D": 0.382,
+        "E": 0.355
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 19,
+      "answer": null,
+      "confidence": 0,
+      "fills": {
+        "A": 0.0,
+        "B": 0.24,
+        "C": 0.461,
+        "D": 0.481,
+        "E": 0.294
+      },
+      "flags": [
+        "MULTI_MARK"
+      ]
+    },
+    {
+      "question": 20,
+      "answer": null,
+      "confidence": 0,
+      "fills": {
+        "A": 0.0,
+        "B": 0.241,
+        "C": 0.47,
+        "D": 0.492,
+        "E": 0.312
+      },
+      "flags": [
+        "MULTI_MARK"
+      ]
+    },
+    {
+      "question": 21,
+      "answer": "B",
+      "confidence": 0.512,
+      "fills": {
+        "A": 0.0,
+        "B": 0.342,
+        "C": 0.282,
+        "D": 0.269,
+        "E": 0.339
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 22,
+      "answer": "B",
+      "confidence": 0.556,
+      "fills": {
+        "A": 0.0,
+        "B": 0.347,
+        "C": 0.25,
+        "D": 0.236,
+        "E": 0.333
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 23,
+      "answer": "E",
+      "confidence": 0.672,
+      "fills": {
+        "A": 0.0,
+        "B": 0.242,
+        "C": 0.249,
+        "D": 0.238,
+        "E": 0.292
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 24,
+      "answer": "E",
+      "confidence": 0.704,
+      "fills": {
+        "A": 0.0,
+        "B": 0.242,
+        "C": 0.26,
+        "D": 0.248,
+        "E": 0.311
+      },
+      "flags": []
+    },
+    {
+      "question": 25,
+      "answer": "D",
+      "confidence": 0.52,
+      "fills": {
+        "A": 0.0,
+        "B": 0.317,
+        "C": 0.361,
+        "D": 0.366,
+        "E": 0.326
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 26,
+      "answer": "C",
+      "confidence": 0.5,
+      "fills": {
+        "A": 0.0,
+        "B": 0.329,
+        "C": 0.383,
+        "D": 0.383,
+        "E": 0.292
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 27,
+      "answer": "E",
+      "confidence": 0.6,
+      "fills": {
+        "A": 0.0,
+        "B": 0.295,
+        "C": 0.312,
+        "D": 0.3,
+        "E": 0.337
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 28,
+      "answer": "B",
+      "confidence": 0.624,
+      "fills": {
+        "A": 0.0,
+        "B": 0.311,
+        "C": 0.246,
+        "D": 0.233,
+        "E": 0.28
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 29,
+      "answer": "E",
+      "confidence": 0.552,
+      "fills": {
+        "A": 0.0,
+        "B": 0.285,
+        "C": 0.307,
+        "D": 0.298,
+        "E": 0.32
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 30,
+      "answer": "B",
+      "confidence": 0.528,
+      "fills": {
+        "A": 0.0,
+        "B": 0.292,
+        "C": 0.261,
+        "D": 0.246,
+        "E": 0.285
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 31,
+      "answer": "B",
+      "confidence": 0.54,
+      "fills": {
+        "A": 0.0,
+        "B": 0.297,
+        "C": 0.257,
+        "D": 0.242,
+        "E": 0.287
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 32,
+      "answer": "E",
+      "confidence": 0.592,
+      "fills": {
+        "A": 0.0,
+        "B": 0.293,
+        "C": 0.288,
+        "D": 0.278,
+        "E": 0.316
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 33,
+      "answer": "B",
+      "confidence": 0.668,
+      "fills": {
+        "A": 0.0,
+        "B": 0.308,
+        "C": 0.238,
+        "D": 0.229,
+        "E": 0.266
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 34,
+      "answer": "E",
+      "confidence": 0.528,
+      "fills": {
+        "A": 0.0,
+        "B": 0.297,
+        "C": 0.362,
+        "D": 0.367,
+        "E": 0.374
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 35,
+      "answer": "D",
+      "confidence": 0.548,
+      "fills": {
+        "A": 0.0,
+        "B": 0.315,
+        "C": 0.367,
+        "D": 0.379,
+        "E": 0.324
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 36,
+      "answer": "D",
+      "confidence": 0.576,
+      "fills": {
+        "A": 0.0,
+        "B": 0.324,
+        "C": 0.381,
+        "D": 0.4,
+        "E": 0.27
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 37,
+      "answer": "E",
+      "confidence": 0.716,
+      "fills": {
+        "A": 0.0,
+        "B": 0.244,
+        "C": 0.295,
+        "D": 0.288,
+        "E": 0.349
+      },
+      "flags": []
+    },
+    {
+      "question": 38,
+      "answer": "E",
+      "confidence": 0.896,
+      "fills": {
+        "A": 0.0,
+        "B": 0.258,
+        "C": 0.226,
+        "D": 0.221,
+        "E": 0.357
+      },
+      "flags": []
+    },
+    {
+      "question": 39,
+      "answer": "E",
+      "confidence": 1.0,
+      "fills": {
+        "A": 0.0,
+        "B": 0.261,
+        "C": 0.249,
+        "D": 0.238,
+        "E": 0.39
+      },
+      "flags": []
+    },
+    {
+      "question": 40,
+      "answer": "E",
+      "confidence": 0.628,
+      "fills": {
+        "A": 0.0,
+        "B": 0.339,
+        "C": 0.253,
+        "D": 0.248,
+        "E": 0.371
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 41,
+      "answer": "E",
+      "confidence": 0.732,
+      "fills": {
+        "A": 0.0,
+        "B": 0.344,
+        "C": 0.234,
+        "D": 0.226,
+        "E": 0.402
+      },
+      "flags": []
+    },
+    {
+      "question": 42,
+      "answer": "E",
+      "confidence": 0.748,
+      "fills": {
+        "A": 0.0,
+        "B": 0.311,
+        "C": 0.264,
+        "D": 0.259,
+        "E": 0.373
+      },
+      "flags": []
+    },
+    {
+      "question": 43,
+      "answer": "E",
+      "confidence": 0.772,
+      "fills": {
+        "A": 0.0,
+        "B": 0.315,
+        "C": 0.24,
+        "D": 0.233,
+        "E": 0.383
+      },
+      "flags": []
+    },
+    {
+      "question": 44,
+      "answer": "E",
+      "confidence": 0.784,
+      "fills": {
+        "A": 0.0,
+        "B": 0.317,
+        "C": 0.254,
+        "D": 0.246,
+        "E": 0.388
+      },
+      "flags": []
+    },
+    {
+      "question": 45,
+      "answer": "D",
+      "confidence": 0.552,
+      "fills": {
+        "A": 0.0,
+        "B": 0.326,
+        "C": 0.394,
+        "D": 0.407,
+        "E": 0.265
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 46,
+      "answer": "E",
+      "confidence": 0.532,
+      "fills": {
+        "A": 0.0,
+        "B": 0.222,
+        "C": 0.261,
+        "D": 0.251,
+        "E": 0.269
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 47,
+      "answer": "E",
+      "confidence": 0.572,
+      "fills": {
+        "A": 0.0,
+        "B": 0.229,
+        "C": 0.253,
+        "D": 0.243,
+        "E": 0.271
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 48,
+      "answer": "C",
+      "confidence": 0.5,
+      "fills": {
+        "A": 0.0,
+        "B": 0.296,
+        "C": 0.391,
+        "D": 0.391,
+        "E": 0.261
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 49,
+      "answer": "B",
+      "confidence": 0.612,
+      "fills": {
+        "A": 0.0,
+        "B": 0.296,
+        "C": 0.237,
+        "D": 0.232,
+        "E": 0.268
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    },
+    {
+      "question": 50,
+      "answer": "D",
+      "confidence": 0.56,
+      "fills": {
+        "A": 0.201,
+        "B": 0.28,
+        "C": 0.393,
+        "D": 0.408,
+        "E": 0.263
+      },
+      "flags": [
+        "LOW_CONFIDENCE"
+      ]
+    }
+  ],
+  "warnings": [
+    "Q5: Multiple marks (D, C)",
+    "Q6: Multiple marks (D, C)",
+    "Q12: Multiple marks (D, C)",
+    "Q13: Multiple marks (D, C)",
+    "Q17: Multiple marks (D, C)",
+    "Q19: Multiple marks (D, C)",
+    "Q20: Multiple marks (D, C)"
+  ],
+  "summary": {
+    "total": 50,
+    "answered": 43,
+    "blank": 0,
+    "multiMarked": 7,
+    "usedCount": 50,
+    "detectedRows": 90,
+    "detectedBlocks": 3
+  },
+  "meta": {
+    "templateKey": "default_v1",
+    "expectedQuestionCount": 50,
+    "cornerMarkersFound": true,
+    "roughWarpApplied": true,
+    "autoDetectionUsed": true,
+    "detectedColumns": 15,
+    "detectedRows": 90,
+    "processingMs": 3554
+  }
+}

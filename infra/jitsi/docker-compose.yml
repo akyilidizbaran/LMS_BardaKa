@@ -1,0 +1,72 @@
+services:
+  prosody:
+    image: jitsi/prosody:stable
+    restart: unless-stopped
+    environment:
+      - XMPP_DOMAIN=meet.jitsi
+      - XMPP_AUTH_DOMAIN=auth.meet.jitsi
+      - XMPP_MUC_DOMAIN=muc.meet.jitsi
+      - XMPP_INTERNAL_MUC_DOMAIN=internal-muc.meet.jitsi
+      - XMPP_GUEST_DOMAIN=guest.meet.jitsi
+      - TZ=Europe/Istanbul
+      - JICOFO_AUTH_USER=focus
+      - JVB_AUTH_USER=jvb
+      - JICOFO_AUTH_PASSWORD=${JICOFO_AUTH_PASSWORD}
+      - JVB_AUTH_PASSWORD=${JVB_AUTH_PASSWORD}
+    volumes:
+      - ./data/prosody/config:/config
+    networks: [jitsi]
+
+  jicofo:
+    image: jitsi/jicofo:stable
+    restart: unless-stopped
+    depends_on: [prosody]
+    environment:
+      - XMPP_DOMAIN=meet.jitsi
+      - XMPP_AUTH_DOMAIN=auth.meet.jitsi
+      - XMPP_SERVER=prosody
+      - TZ=Europe/Istanbul
+      - JICOFO_AUTH_USER=focus
+      - JICOFO_AUTH_PASSWORD=${JICOFO_AUTH_PASSWORD}
+    networks: [jitsi]
+
+  jvb:
+    image: jitsi/jvb:stable
+    restart: unless-stopped
+    depends_on: [prosody]
+    ports:
+      - "10000:10000/udp"
+      - "4443:4443/tcp"
+    environment:
+      - XMPP_AUTH_DOMAIN=auth.meet.jitsi
+      - XMPP_INTERNAL_MUC_DOMAIN=internal-muc.meet.jitsi
+      - XMPP_SERVER=prosody
+      - TZ=Europe/Istanbul
+      - JVB_AUTH_USER=jvb
+      - JVB_AUTH_PASSWORD=${JVB_AUTH_PASSWORD}
+      - JVB_PORT=10000
+      - JVB_TCP_PORT=4443
+    networks: [jitsi]
+
+  web:
+    image: jitsi/web:stable
+    restart: unless-stopped
+    depends_on: [prosody, jicofo, jvb]
+    ports:
+      - "4001:80"
+    environment:
+      - XMPP_DOMAIN=meet.jitsi
+      - XMPP_AUTH_DOMAIN=auth.meet.jitsi
+      - XMPP_GUEST_DOMAIN=guest.meet.jitsi
+      - XMPP_MUC_DOMAIN=muc.meet.jitsi
+      - XMPP_INTERNAL_MUC_DOMAIN=internal-muc.meet.jitsi
+      - XMPP_BOSH_URL_BASE=http://localhost:4001
+      - TZ=Europe/Istanbul
+      - ENABLE_GUESTS=1
+      - ENABLE_AUTH=0
+      - PUBLIC_URL=http://localhost:4001
+    networks: [jitsi]
+
+networks:
+  jitsi:
+    driver: bridge

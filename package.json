@@ -1,0 +1,14 @@
+{
+  "scripts": {
+    "desktop:dev": "npm --prefix lms-desktop run dev",
+    "desktop:build": "npm --prefix lms-desktop run build",
+    "desktop:dist": "npm --prefix lms-desktop run dist",
+    "desktop:dist:mac": "npm --prefix lms-desktop run dist:mac",
+    "desktop:verify:boost": "npm --prefix lms-desktop run verify:boost"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "axios-cookiejar-support": "^6.0.5",
+    "tough-cookie": "^6.0.0"
+  }
+}
